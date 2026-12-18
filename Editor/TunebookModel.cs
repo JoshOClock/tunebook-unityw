@@ -251,6 +251,11 @@ namespace Tunebook
             }
         }
 
+        /// <summary>A color written as hex, like "#FFD43B", "#fd4" or "#FFD43B80".</summary>
+        public static bool IsHexColor(JToken v) =>
+            v != null && v.Type == JTokenType.String &&
+            System.Text.RegularExpressions.Regex.IsMatch(v.Value<string>(), "^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$");
+
         /// <summary>A Unity asset path like "Assets/Prefabs/Characters/Aria.prefab".</summary>
         public static bool IsAssetPath(JToken v) =>
             v != null && v.Type == JTokenType.String &&

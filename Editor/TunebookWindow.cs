@@ -209,6 +209,7 @@ namespace Tunebook
             var chip = new VisualElement { style = { flexDirection = FlexDirection.Row, marginRight = 16, marginBottom = 2 } };
             chip.Add(new Label(TbText.PrettyName(key)) { style = { color = Faint, marginRight = 4 } });
             var v = new Label(value == null || value.Type == JTokenType.Null ? "null" : TbText.Cell(value)) { style = { unityFontStyleAndWeight = FontStyle.Bold } };
+            if (Swatch(v, value)) v.style.paddingLeft = 4;
             chip.Add(v);
             return chip;
         }
@@ -276,6 +277,8 @@ namespace Tunebook
             label.style.backgroundImage = StyleKeyword.Null;
             label.tooltip = null;
             label.userData = null;
+            label.style.borderLeftWidth = StyleKeyword.Null;
+            label.style.borderLeftColor = StyleKeyword.Null;
 
             if (key == "__label")
             {
@@ -297,6 +300,7 @@ namespace Tunebook
                 return;
             }
             label.text = TbText.Cell(v);
+            if (Swatch(label, v)) return;
             if (TbText.IsAssetPath(v))
             {
                 var path = v.Value<string>();
@@ -325,6 +329,16 @@ namespace Tunebook
                 label.style.backgroundSize = new BackgroundSize(14, 14);
                 label.tooltip = "Saved as text, not a number. Games often read this wrong.";
             }
+        }
+
+        /// <summary>"#FFD43B" gets a color block at the left of the cell. Reads #RGB, #RRGGBB and #RRGGBBAA.</summary>
+        static bool Swatch(VisualElement e, JToken v)
+        {
+            if (!TbText.IsHexColor(v) || !ColorUtility.TryParseHtmlString(v.Value<string>(), out var color)) return false;
+            e.style.borderLeftWidth = 12;
+            e.style.borderLeftColor = color;
+            e.tooltip = v.Value<string>();
+            return true;
         }
 
         void OnSortChanged()
