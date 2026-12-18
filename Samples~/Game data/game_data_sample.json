@@ -1,0 +1,547 @@
+{
+  "game": "Sample RPG",
+  "version": "0.3.1",
+  "lastEdited": "2026-12-17",
+  "characters": [
+    {
+      "name": "Aria",
+      "role": "Hero",
+      "class": "Warrior",
+      "rarity": "Common",
+      "hp": 1200,
+      "attack": 85,
+      "defense": 60,
+      "speed": 1.0,
+      "cost": 100,
+      "unlocked": true,
+      "stats": {
+        "str": 14,
+        "dex": 9,
+        "int": 6
+      }
+    },
+    {
+      "name": "Bram",
+      "role": "Hero",
+      "class": "Tank",
+      "rarity": "Rare",
+      "hp": 2100,
+      "attack": 55,
+      "defense": 120,
+      "speed": 0.8,
+      "cost": 250,
+      "unlocked": true
+    },
+    {
+      "name": "Cyra",
+      "role": "Hero",
+      "class": "Mage",
+      "rarity": "Epic",
+      "hp": 780,
+      "attack": 140,
+      "defense": 30,
+      "speed": 1.1,
+      "cost": 400,
+      "unlocked": false
+    },
+    {
+      "name": "Dax",
+      "role": "Hero",
+      "class": "Rogue",
+      "rarity": "Rare",
+      "hp": 900,
+      "attack": 115,
+      "defense": 40,
+      "speed": 1.4,
+      "cost": 300,
+      "unlocked": true
+    },
+    {
+      "name": "Elowen",
+      "role": "Hero",
+      "class": "Healer",
+      "rarity": "Common",
+      "hp": 850,
+      "attack": 35,
+      "defense": 45,
+      "speed": 1.0,
+      "cost": 120,
+      "unlocked": true
+    },
+    {
+      "name": "Fenn",
+      "role": "Hero",
+      "class": "Ranger",
+      "rarity": "Epic",
+      "hp": 950,
+      "attack": "125",
+      "defense": 50,
+      "speed": 1.2,
+      "cost": 420,
+      "unlocked": false
+    },
+    {
+      "name": "Grimm",
+      "role": "Hero",
+      "class": "Warlock",
+      "rarity": "Legendary",
+      "hp": 1100,
+      "attack": 210,
+      "defense": 55,
+      "speed": 1.0,
+      "cost": 800,
+      "unlocked": false
+    },
+    {
+      "name": "Hollis",
+      "role": "Hero",
+      "class": "Paladin",
+      "rarity": "Legendary",
+      "hp": 1800,
+      "attack": 130,
+      "defense": null,
+      "speed": 0.9,
+      "cost": 750,
+      "unlocked": false
+    },
+    {
+      "name": "Elder Treant",
+      "role": "Boss",
+      "class": "Brute",
+      "rarity": "Rare",
+      "hp": 5200,
+      "attack": 95,
+      "defense": 140,
+      "speed": 0.6,
+      "weakTo": [
+        "Fire"
+      ]
+    },
+    {
+      "name": "Ember King",
+      "role": "Boss",
+      "class": "Mage",
+      "rarity": "Epic",
+      "hp": 8400,
+      "attack": 165,
+      "defense": 90,
+      "speed": 0.9,
+      "weakTo": [
+        "Ice",
+        "Water"
+      ]
+    },
+    {
+      "name": "Rime Wyrm",
+      "role": "Boss",
+      "class": "Dragon",
+      "rarity": "Legendary",
+      "hp": 12500,
+      "attack": 175,
+      "defense": 160,
+      "speed": 1.1,
+      "weakTo": [
+        "Fire"
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "name": "Greenwood",
+      "biome": "Forest",
+      "unlockAtLevel": 1,
+      "levels": [
+        {
+          "name": "1-1 Trailhead",
+          "difficulty": 1,
+          "enemies": 12,
+          "goldReward": 50,
+          "boss": ""
+        },
+        {
+          "name": "1-2 Mossy Hollow",
+          "difficulty": 2,
+          "enemies": 18,
+          "goldReward": 70,
+          "boss": ""
+        },
+        {
+          "name": "1-3 Old Bridge",
+          "difficulty": 3,
+          "enemies": 22,
+          "goldReward": 90,
+          "boss": ""
+        },
+        {
+          "name": "1-4 Treant's Den",
+          "difficulty": 4,
+          "enemies": 8,
+          "goldReward": 200,
+          "boss": "Elder Treant"
+        }
+      ]
+    },
+    {
+      "name": "Ashfall",
+      "biome": "Volcano",
+      "unlockAtLevel": 10,
+      "levels": [
+        {
+          "name": "2-1 Cinder Road",
+          "difficulty": 4,
+          "enemies": 24,
+          "goldReward": 120,
+          "boss": ""
+        },
+        {
+          "name": "2-2 Lava Tubes",
+          "difficulty": 6,
+          "enemies": 30,
+          "goldReward": 150,
+          "boss": ""
+        },
+        {
+          "name": "2-3 Obsidian Gate",
+          "difficulty": 9,
+          "enemies": 35,
+          "goldReward": 160,
+          "boss": ""
+        },
+        {
+          "name": "2-4 Magma Throne",
+          "difficulty": 7,
+          "enemies": 10,
+          "goldReward": 400,
+          "boss": "Ember King"
+        }
+      ]
+    },
+    {
+      "name": "Frostpeak",
+      "biome": "Tundra",
+      "unlockAtLevel": 20,
+      "levels": [
+        {
+          "name": "3-1 Snowline",
+          "difficulty": 7,
+          "enemies": 28,
+          "goldReward": 220,
+          "boss": ""
+        },
+        {
+          "name": "3-2 Ice Caves",
+          "difficulty": 8,
+          "enemies": 32,
+          "goldReward": 260,
+          "boss": ""
+        },
+        {
+          "name": "3-3 Glacier Pass",
+          "difficulty": 8,
+          "enemies": 36,
+          "goldReward": 280,
+          "boss": ""
+        },
+        {
+          "name": "3-4 Frozen Spire",
+          "difficulty": 10,
+          "enemies": 12,
+          "goldReward": 650,
+          "boss": "Rime Wyrm"
+        }
+      ]
+    }
+  ],
+  "itemTypes": [
+    "Weapon",
+    "Armor",
+    "Consumable",
+    "Trinket"
+  ],
+  "items": [
+    {
+      "name": "Iron Sword",
+      "type": "Weapon",
+      "rarity": "Common",
+      "price": 80,
+      "damage": 12,
+      "weight": 3.0,
+      "stackable": false
+    },
+    {
+      "name": "Oak Shield",
+      "type": "Armor",
+      "rarity": "Common",
+      "price": 60,
+      "damage": 0,
+      "weight": 4.5,
+      "stackable": false
+    },
+    {
+      "name": "Health Potion",
+      "type": "Consumable",
+      "rarity": "Common",
+      "price": 15,
+      "damage": 0,
+      "weight": 0.2,
+      "stackable": true
+    },
+    {
+      "name": "Mana Potion",
+      "type": "Consumable",
+      "rarity": "Common",
+      "price": 20,
+      "damage": 0,
+      "weight": 0.2,
+      "stackable": true
+    },
+    {
+      "name": "Shadow Dagger",
+      "type": "Weapon",
+      "rarity": "Rare",
+      "price": 340,
+      "damage": 28,
+      "weight": 1.0,
+      "stackable": false
+    },
+    {
+      "name": "Ember Staff",
+      "type": "Weapon",
+      "rarity": "Epic",
+      "damage": 45,
+      "weight": 2.0,
+      "stackable": false
+    },
+    {
+      "name": "Frost Plate",
+      "type": "Armor",
+      "rarity": "Epic",
+      "price": 900,
+      "damage": 0,
+      "weight": 12.0,
+      "stackable": false
+    },
+    {
+      "name": "Phoenix Feather",
+      "type": "Consumable",
+      "rarity": "Legendary",
+      "price": 1500,
+      "damage": 0,
+      "weight": 0.1,
+      "stackable": true
+    },
+    {
+      "name": "Dragonfang",
+      "type": "Weapon",
+      "rarity": "Legendary",
+      "price": 2400,
+      "damage": 72,
+      "weight": 4.0,
+      "stackable": false
+    },
+    {
+      "name": "Lucky Coin",
+      "type": "Trinkit",
+      "rarity": "Rare",
+      "price": 250,
+      "damage": 0,
+      "weight": 0.1,
+      "stackable": false
+    }
+  ],
+  "progression": {
+    "maxLevel": 10,
+    "xpToLevel": [
+      0,
+      100,
+      250,
+      450,
+      700,
+      1000,
+      1400,
+      1900,
+      2500,
+      3200
+    ]
+  },
+  "currencies": {
+    "gold": {
+      "name": "Gold",
+      "color": "#FFD43B",
+      "max": 999999,
+      "premium": false
+    },
+    "gems": {
+      "name": "Gems",
+      "color": "#9C36B5",
+      "max": 99999,
+      "premium": true
+    },
+    "keys": {
+      "name": "Dungeon Keys",
+      "color": "#ADB5BD",
+      "max": 10,
+      "premium": false
+    }
+  },
+  "upgrades": [
+    {
+      "name": "Sharpen",
+      "stat": "attack",
+      "baseCost": 50,
+      "costScale": 1.15,
+      "maxLevel": 10,
+      "perLevel": 0.05
+    },
+    {
+      "name": "Reinforce",
+      "stat": "defense",
+      "baseCost": 40,
+      "costScale": 1.2,
+      "maxLevel": 10,
+      "perLevel": 0.04
+    },
+    {
+      "name": "Vitality",
+      "stat": "hp",
+      "baseCost": 60,
+      "costScale": 1.1,
+      "maxLevel": 20,
+      "perLevel": 0.03
+    }
+  ],
+  "lootTables": [
+    {
+      "name": "Goblin Camp",
+      "rolls": {
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "item": "Iron Sword",
+          "weight": 10,
+          "count": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "item": "Health Potion",
+          "weight": 40,
+          "count": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "item": null,
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "name": "Ember King",
+      "rolls": 2,
+      "entries": [
+        {
+          "item": "Ember Staff",
+          "weight": 5,
+          "count": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "item": "Dragon Scale",
+          "weight": 20,
+          "count": {
+            "min": 1,
+            "max": 2
+          }
+        },
+        {
+          "table": "Goblin Camp",
+          "weight": 75
+        }
+      ]
+    }
+  ],
+  "gacha": {
+    "banner": "Launch Banner",
+    "cost": {
+      "currency": "gems",
+      "amount": 160
+    },
+    "pity": 90,
+    "rates": {
+      "Common": 0.6,
+      "Rare": 0.3,
+      "Epic": 0.08,
+      "Legendary": 0.02
+    }
+  },
+  "spawns": [
+    {
+      "name": "Goblin Patrol",
+      "world": "Greenwood",
+      "wave": 1,
+      "position": {
+        "x": 12.5,
+        "y": -3.0
+      },
+      "enemies": [
+        "Goblin",
+        "Goblin",
+        "Goblin Archer"
+      ]
+    },
+    {
+      "name": "Lava Imps",
+      "world": "Ashfall",
+      "wave": 2,
+      "position": {
+        "x": 40,
+        "y": 8.25
+      },
+      "enemies": [
+        "Imp",
+        "Imp"
+      ]
+    }
+  ],
+  "map": {
+    "width": 20,
+    "height": 15,
+    "tilewidth": 16,
+    "backgroundcolor": "#656667",
+    "properties": [
+      {
+        "name": "music",
+        "type": "string",
+        "value": "forest_theme"
+      },
+      {
+        "name": "darkness",
+        "type": "float",
+        "value": 0.2
+      },
+      {
+        "name": "safeZone",
+        "type": "bool",
+        "value": true
+      }
+    ]
+  },
+  "strings": {
+    "en": {
+      "menu.play": "Play",
+      "menu.quit": "Quit",
+      "boss.ember": "The Ember King awakens!"
+    },
+    "fr": {
+      "menu.play": "Jouer",
+      "menu.quit": "Quitter"
+    }
+  }
+}

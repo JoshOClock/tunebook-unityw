@@ -1,0 +1,30 @@
+{
+  "name": "com.joshoclock.tunebook",
+  "displayName": "Tunebook",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "View JSON game data as tables in the editor: sections, folders, view-only sorting and search. The Unity version of tunebook.pages.dev.",
+  "author": {
+    "name": "Josh Brown",
+    "url": "https://github.com/JoshOClock"
+  },
+  "keywords": [
+    "json",
+    "game data",
+    "balancing",
+    "tuning",
+    "editor",
+    "table"
+  ],
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "samples": [
+    {
+      "displayName": "Game data",
+      "description": "An RPG data file with characters, worlds, items, loot tables, an XP curve and more, including a few deliberate mistakes.",
+      "path": "Samples~/Game data"
+    }
+  ],
+  "documentationUrl": "https://github.com/JoshOClock/tunebook-unityw#readme"
+}
