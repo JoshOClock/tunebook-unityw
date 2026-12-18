@@ -18,7 +18,8 @@
         "str": 14,
         "dex": 9,
         "int": 6
-      }
+      },
+      "prefab": "Assets/Prefabs/Characters/Heroes/Aria.prefab"
     },
     {
       "name": "Bram",
@@ -30,7 +31,8 @@
       "defense": 120,
       "speed": 0.8,
       "cost": 250,
-      "unlocked": true
+      "unlocked": true,
+      "prefab": "Assets/Prefabs/Characters/Heroes/Bram.prefab"
     },
     {
       "name": "Cyra",
@@ -42,7 +44,8 @@
       "defense": 30,
       "speed": 1.1,
       "cost": 400,
-      "unlocked": false
+      "unlocked": false,
+      "prefab": "Assets/Prefabs/Characters/Heroes/Cyra.prefab"
     },
     {
       "name": "Dax",
@@ -54,7 +57,8 @@
       "defense": 40,
       "speed": 1.4,
       "cost": 300,
-      "unlocked": true
+      "unlocked": true,
+      "prefab": "Assets/Prefabs/Characters/Heroes/Dax.prefab"
     },
     {
       "name": "Elowen",
@@ -66,7 +70,8 @@
       "defense": 45,
       "speed": 1.0,
       "cost": 120,
-      "unlocked": true
+      "unlocked": true,
+      "prefab": "Assets/Prefabs/Characters/Heroes/Elowen.prefab"
     },
     {
       "name": "Fenn",
@@ -78,7 +83,8 @@
       "defense": 50,
       "speed": 1.2,
       "cost": 420,
-      "unlocked": false
+      "unlocked": false,
+      "prefab": "Assets/Prefabs/Characters/Heroes/Fenn.prefab"
     },
     {
       "name": "Grimm",
@@ -90,7 +96,8 @@
       "defense": 55,
       "speed": 1.0,
       "cost": 800,
-      "unlocked": false
+      "unlocked": false,
+      "prefab": "Assets/Prefabs/Characters/Heroes/Grimm.prefab"
     },
     {
       "name": "Hollis",
@@ -102,7 +109,44 @@
       "defense": null,
       "speed": 0.9,
       "cost": 750,
-      "unlocked": false
+      "unlocked": false,
+      "prefab": "Assets/Prefabs/Characters/Heroes/Hollis.prefab"
+    },
+    {
+      "name": "Goblin",
+      "role": "Enemy",
+      "class": "Grunt",
+      "rarity": "Common",
+      "hp": 180,
+      "attack": 22,
+      "defense": 8,
+      "speed": 1.1,
+      "prefab": "Assets/Prefabs/Characters/Enemies/Goblin.prefab"
+    },
+    {
+      "name": "Goblin Archer",
+      "role": "Enemy",
+      "class": "Ranged",
+      "rarity": "Common",
+      "hp": 140,
+      "attack": 30,
+      "defense": 5,
+      "speed": 1.0,
+      "prefab": "Assets/Prefabs/Characters/Enemies/GoblinArcher.prefab"
+    },
+    {
+      "name": "Imp",
+      "role": "Enemy",
+      "class": "Caster",
+      "rarity": "Common",
+      "hp": 120,
+      "attack": 35,
+      "defense": 6,
+      "speed": 1.3,
+      "weakTo": [
+        "Ice"
+      ],
+      "prefab": "Assets/Prefabs/Characters/Enemies/Imp.prefab"
     },
     {
       "name": "Elder Treant",
@@ -115,7 +159,8 @@
       "speed": 0.6,
       "weakTo": [
         "Fire"
-      ]
+      ],
+      "prefab": "Assets/Prefabs/Characters/Bosses/ElderTreant.prefab"
     },
     {
       "name": "Ember King",
@@ -129,7 +174,8 @@
       "weakTo": [
         "Ice",
         "Water"
-      ]
+      ],
+      "prefab": "Assets/Prefabs/Characters/Bosses/EmberKing.prefab"
     },
     {
       "name": "Rime Wyrm",
@@ -142,7 +188,8 @@
       "speed": 1.1,
       "weakTo": [
         "Fire"
-      ]
+      ],
+      "prefab": "Assets/Prefabs/Characters/Bosses/RimeWyrm.prefab"
     }
   ],
   "worlds": [
@@ -506,7 +553,8 @@
       },
       "enemies": [
         "Imp",
-        "Imp"
+        "Imp",
+        "Lava Hound"
       ]
     }
   ],

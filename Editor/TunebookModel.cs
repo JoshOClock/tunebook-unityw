@@ -251,6 +251,11 @@ namespace Tunebook
             }
         }
 
+        /// <summary>A Unity asset path like "Assets/Prefabs/Characters/Aria.prefab".</summary>
+        public static bool IsAssetPath(JToken v) =>
+            v != null && v.Type == JTokenType.String &&
+            System.Text.RegularExpressions.Regex.IsMatch(v.Value<string>(), @"^(Assets|Packages)/.+\.[A-Za-z0-9]+$");
+
         /// <summary>A number column holding a value like "125" in quotes, which games often read wrong.</summary>
         public static bool IsTextNumber(JToken v, string columnType) =>
             columnType == "number" && v != null && v.Type == JTokenType.String &&

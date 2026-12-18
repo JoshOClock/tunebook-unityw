@@ -33,6 +33,7 @@ The sample data from the website is included. In the Package Manager, select Tun
 - Inside a row, a list of plain values (`"weakTo": ["Fire", "Ice"]`) is one cell, and a small object of plain values (`"position": { "x": 1, "y": 2 }`) becomes columns such as Position › X.
 - A list of numbers, like an XP curve, shows as numbered rows with the numbers in a column.
 - Fields that sit on a section itself, like a map's width and height, show above its table.
+- A Unity asset path (`"Assets/Prefabs/Characters/Aria.prefab"`) shows as its file name. Click it to ping the asset in the Project window, or double-click to select it. A path with no asset behind it is shown in gray italics.
 - A number saved as text (`"125"`) in a number column gets a warning icon and is counted as a warning. A null shows as *null*.
 
 ## Coming next

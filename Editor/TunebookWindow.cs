@@ -251,7 +251,20 @@ namespace Tunebook
                 sortable = true,
                 resizable = true,
                 stretchable = false,
-                makeCell = () => new Label { style = { unityTextAlign = number ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft, paddingLeft = 4, paddingRight = 6, overflow = Overflow.Hidden, textOverflow = TextOverflow.Ellipsis } },
+                makeCell = () =>
+                {
+                    var l = new Label { style = { unityTextAlign = number ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft, paddingLeft = 4, paddingRight = 6, overflow = Overflow.Hidden, textOverflow = TextOverflow.Ellipsis } };
+                    // asset paths: click pings the asset in the Project window, double-click selects it
+                    l.RegisterCallback<ClickEvent>(e =>
+                    {
+                        if (!(l.userData is string path)) return;
+                        var obj = AssetDatabase.LoadMainAssetAtPath(path);
+                        if (obj == null) return;
+                        if (e.clickCount >= 2) Selection.activeObject = obj;
+                        EditorGUIUtility.PingObject(obj);
+                    });
+                    return l;
+                },
                 bindCell = (e, i) => BindCell((Label)e, table.GetItemDataForIndex<TbNode>(i), key),
             };
         }
@@ -262,6 +275,7 @@ namespace Tunebook
             label.style.unityFontStyleAndWeight = StyleKeyword.Null;
             label.style.backgroundImage = StyleKeyword.Null;
             label.tooltip = null;
+            label.userData = null;
 
             if (key == "__label")
             {
@@ -283,6 +297,25 @@ namespace Tunebook
                 return;
             }
             label.text = TbText.Cell(v);
+            if (TbText.IsAssetPath(v))
+            {
+                var path = v.Value<string>();
+                label.text = System.IO.Path.GetFileName(path);
+                bool exists = !string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path, AssetPathToGUIDOptions.OnlyExistingAssets));
+                if (exists)
+                {
+                    label.userData = path;
+                    label.style.color = EditorGUIUtility.isProSkin ? new Color(0.48f, 0.68f, 1f) : new Color(0.1f, 0.35f, 0.85f);
+                    label.tooltip = path + "\nClick to ping it in the Project window. Double-click to select it.";
+                }
+                else
+                {
+                    label.style.color = Faint;
+                    label.style.unityFontStyleAndWeight = FontStyle.Italic;
+                    label.tooltip = path + "\nNo asset at this path in this project.";
+                }
+                return;
+            }
             if (TbText.IsTextNumber(v, section.Types[key]))
             {
                 // Unity's own warning icon at the left of the cell, like a Console warning
