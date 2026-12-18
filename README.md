@@ -21,6 +21,7 @@ This also installs Unity's Newtonsoft JSON package if your project doesn't have 
 - Each top-level list in the file is a section. Click one on the left to see it as a table.
 - Lists inside rows fold open as folders, like a world's levels.
 - Click a column header to sort. Sorting only changes the view; the file keeps its order, and each row shows its position in the file while sorted.
+- Drag a column header to move the column. The order is remembered per file and doesn't change the JSON.
 - The search box shows rows whose name or values contain the text.
 - The window reloads when the file changes on disk.
 

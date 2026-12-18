@@ -233,6 +233,9 @@ namespace Tunebook
                 selectionType = SelectionType.Single,
             };
             table.style.flexGrow = 1;
+            // drag a column header to move the column; the order (and widths) are remembered per file and section, not written to the JSON
+            table.columns.reorderable = true;
+            table.viewDataKey = "tunebook-" + AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset)) + "-" + section.Key;
             var kids = section.Node.Children;
             string firstCol = kids.Count > 0 && kids.All(k => k.AutoLabel) ? "#" : kids.Count > 0 && kids.All(k => k.KeyRow) ? "Key" : "Name";
             table.columns.Add(MakeColumn("__label", firstCol, kids.All(k => k.AutoLabel) ? 60 : 180));
