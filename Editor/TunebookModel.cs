@@ -23,6 +23,8 @@ namespace Tunebook
         public bool Prim;                // a plain value sitting in a list
         public bool NumPrim;             // a number in a list, like one step of an XP curve
         public string FlatKey;           // the key of a single list shown as this row's children, like "levels"
+        public bool AutoLabel;           // no name field, so the row is numbered 1, 2, 3 like a spreadsheet
+        public bool KeyRow;              // one key of a plain object, shown as a Key / Value row
         public readonly List<TbNode> Children = new List<TbNode>();
         public readonly List<string> FieldOrder = new List<string>();
         public readonly Dictionary<string, JToken> Fields = new Dictionary<string, JToken>();
@@ -72,12 +74,26 @@ namespace Tunebook
         public static TbDocument Load(string text, string fileName)
         {
             var doc = new TbDocument { Root = Parse(text) };
-            doc.RootNode = Build(doc.Root, Path.GetFileNameWithoutExtension(fileName), "$", false, 0, null, 0);
+            // a list wrapped in another list ([[...]]) opens as the inner list
+            JToken baseToken = doc.Root; string basePath = "$";
+            while (baseToken is JArray w && w.Count == 1 && w[0] is JArray inner && !IsPlainList(inner)) { baseToken = inner; basePath += "[0]"; }
+            doc.RootNode = Build(baseToken, Path.GetFileNameWithoutExtension(fileName), basePath, false, 0, null, 0);
 
             // each top-level container is a section; a flat list or object is one section
             var tops = doc.RootNode.Children.Any(c => c.IsFolder) ? doc.RootNode.Children : new List<TbNode> { doc.RootNode };
             foreach (var node in tops)
             {
+                // a section holding only plain values (like settings) is a Key / Value table
+                if (node.Children.Count == 0 && node.FieldOrder.Count > 0 && node.Token is JObject)
+                {
+                    foreach (var k in node.FieldOrder)
+                    {
+                        var row = new TbNode { Label = k, Token = node.Fields[k], JPath = $"{node.JPath}.{k}", Parent = node, Pos = node.Children.Count + 1, KeyRow = true };
+                        row.SetField("value", node.Fields[k]);
+                        node.Children.Add(row);
+                    }
+                    node.Fields.Clear(); node.FieldOrder.Clear();
+                }
                 var s = new TbSection { Node = node };
                 foreach (var c in node.Children) CollectColumns(c, s.Columns);
                 WorkOutTypes(s);
@@ -117,9 +133,23 @@ namespace Tunebook
             }
 
             var (text, labKey) = LabelFor(value, fallback);
-            var node = new TbNode { Label = text, LabelKey = labKey, Token = value, JPath = jpath };
+            // a row with no name field is numbered 1, 2, 3 like a spreadsheet's row headers
+            bool autoLabel = labKey == null && inArray && System.Text.RegularExpressions.Regex.IsMatch(fallback ?? "", @"^\[\d+\]$");
+            if (autoLabel) text = (idx + 1).ToString(CultureInfo.InvariantCulture);
+            var node = new TbNode { Label = text, LabelKey = labKey, Token = value, JPath = jpath, AutoLabel = autoLabel };
 
-            if (value is JArray arr)
+            if (value is JArray rows && rows.Count > 0 && rows.All(IsPlainList))
+            {
+                // a list of lists (like rows read from a CSV) is a table with columns A, B, C...
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    var r = new TbNode { Label = (i + 1).ToString(CultureInfo.InvariantCulture), AutoLabel = true, Token = rows[i], JPath = $"{jpath}[{i}]" };
+                    var cells = (JArray)rows[i];
+                    for (int j = 0; j < cells.Count; j++) r.SetField(ColumnLetter(j), cells[j]);
+                    node.Children.Add(r);
+                }
+            }
+            else if (value is JArray arr)
             {
                 for (int i = 0; i < arr.Count; i++)
                     node.Children.Add(Build(arr[i], $"[{i}]", $"{jpath}[{i}]", true, i, key, depth + 1));
@@ -162,6 +192,14 @@ namespace Tunebook
 
             for (int i = 0; i < node.Children.Count; i++) { node.Children[i].Parent = node; node.Children[i].Pos = i + 1; }
             return node;
+        }
+
+        /// <summary>0 -> A, 25 -> Z, 26 -> AA, like spreadsheet columns.</summary>
+        public static string ColumnLetter(int j)
+        {
+            var s = ""; j++;
+            while (j > 0) { int m = (j - 1) % 26; s = (char)('A' + m) + s; j = (j - 1) / 26; }
+            return s;
         }
 
         static void CollectColumns(TbNode n, List<string> cols)

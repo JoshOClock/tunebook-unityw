@@ -233,7 +233,9 @@ namespace Tunebook
                 selectionType = SelectionType.Single,
             };
             table.style.flexGrow = 1;
-            table.columns.Add(MakeColumn("__label", "Name", 180));
+            var kids = section.Node.Children;
+            string firstCol = kids.Count > 0 && kids.All(k => k.AutoLabel) ? "#" : kids.Count > 0 && kids.All(k => k.KeyRow) ? "Key" : "Name";
+            table.columns.Add(MakeColumn("__label", firstCol, kids.All(k => k.AutoLabel) ? 60 : 180));
             foreach (var c in section.Columns) table.columns.Add(MakeColumn(c, TbText.PrettyName(c), section.Types[c] == "number" ? 90 : 120));
             table.columnSortingChanged += OnSortChanged;
             tableHost.Add(table);
@@ -286,6 +288,7 @@ namespace Tunebook
                 label.text = sorted && node.Parent != null ? $"{node.DisplayName}   #{node.Pos}" : node.DisplayName;
                 label.tooltip = node.JPath;
                 if (node.IsFolder) label.style.unityFontStyleAndWeight = FontStyle.Bold;
+                if (node.AutoLabel) label.style.color = Faint;
                 if (NodeWarnings(node) > 0) label.style.color = Orange;
                 return;
             }
@@ -300,6 +303,10 @@ namespace Tunebook
                 return;
             }
             label.text = TbText.Cell(v);
+            // numbers line up on the right; a plain word in a number column stays on the left, like a spreadsheet
+            bool numCol = section.Types.TryGetValue(key, out var colType) && colType == "number";
+            bool leftAlign = !numCol || (v.Type == JTokenType.String && !TbText.IsTextNumber(v, colType));
+            label.style.unityTextAlign = leftAlign ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
             if (Swatch(label, v)) return;
             if (TbText.IsAssetPath(v))
             {
