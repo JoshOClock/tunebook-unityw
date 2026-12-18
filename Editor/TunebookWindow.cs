@@ -33,6 +33,8 @@ namespace Tunebook
 
         static readonly Color Orange = new Color(0.94f, 0.55f, 0.1f);
         static readonly Color Faint = new Color(0.5f, 0.5f, 0.5f);
+        static Texture2D warnIcon;
+        static Texture2D WarnIcon => warnIcon != null ? warnIcon : warnIcon = (Texture2D)EditorGUIUtility.IconContent("console.warnicon.sml").image;
 
         [MenuItem("Window/Tunebook")]
         public static TunebookWindow ShowWindow()
@@ -258,6 +260,7 @@ namespace Tunebook
         {
             label.style.color = StyleKeyword.Null;
             label.style.unityFontStyleAndWeight = StyleKeyword.Null;
+            label.style.backgroundImage = StyleKeyword.Null;
             label.tooltip = null;
 
             if (key == "__label")
@@ -282,8 +285,11 @@ namespace Tunebook
             label.text = TbText.Cell(v);
             if (TbText.IsTextNumber(v, section.Types[key]))
             {
-                label.text += "  (text)";
-                label.style.color = Orange;
+                // Unity's own warning icon at the left of the cell, like a Console warning
+                label.style.backgroundImage = new StyleBackground(WarnIcon);
+                label.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left, 3);
+                label.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
+                label.style.backgroundSize = new BackgroundSize(14, 14);
                 label.tooltip = "Saved as text, not a number. Games often read this wrong.";
             }
         }
